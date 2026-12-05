@@ -7,6 +7,10 @@
   --color-sage: #849B85;
   --color-gold: #C6AD7B;
   --color-night: #14201C;
+
+  --font-sans: "Manrope Variable", "Noto Sans Arabic", sans-serif;
+  --font-arabic: "Noto Sans Arabic", sans-serif;
+  --font-quran: "Amiri", serif;
 }
 
 :root {
@@ -14,9 +18,11 @@
 
   --background: #F5F1E8;
   --foreground: #173D32;
+  --surface: #FFFDF8;
   --primary: #173D32;
   --accent: #C6AD7B;
-  --muted: #849B85;
+  --muted: #65786A;
+  --border: #DDD8CB;
 }
 
 [data-theme="dark"] {
@@ -24,22 +30,65 @@
 
   --background: #14201C;
   --foreground: #F5F1E8;
+  --surface: #1C2E26;
   --primary: #849B85;
   --accent: #C6AD7B;
-  --muted: #849B85;
+  --muted: #A7B8AB;
+  --border: #34483D;
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, sans-serif;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    width: 360px;
+    margin: 0;
+    padding: 0;
+
+    background: var(--background);
+    color: var(--foreground);
+
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+  }
 }
 
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
+@layer components {
+  .quran-text {
+    font-family: var(--font-quran);
+    direction: rtl;
+    line-height: 2;
+  }
 }
