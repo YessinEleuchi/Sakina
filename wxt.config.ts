@@ -1,4 +1,3 @@
-
 import { defineConfig } from 'wxt';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -21,6 +20,8 @@ export default defineConfig({
       default_title: 'Sakina',
     },
 
+    // ==================== Permissions ====================
+
     permissions: [
       'storage',
       'alarms',
@@ -33,9 +34,34 @@ export default defineConfig({
         : []),
     ],
 
+    // ==================== External APIs ====================
+
     host_permissions: [
       'https://api.bigdatacloud.net/*',
       'https://geocoding-api.open-meteo.com/*',
     ],
+
+    // ==================== Firefox ====================
+
+    ...(browser === 'firefox'
+      ? {
+          browser_specific_settings: {
+            gecko: {
+              id: 'sakina-browser@users.noreply.github.com',
+
+              strict_min_version: '140.0',
+
+              data_collection_permissions: {
+                required: ['none' as const],
+
+                optional: [
+                  'locationInfo' as const,
+                  'searchTerms' as const,
+                ],
+              },
+            },
+          },
+        }
+      : {}),
   }),
 });
