@@ -1,4 +1,3 @@
-
 import { PRAYER_DETAILS, PRAYER_SCENES } from '../../constants';
 import type { PrayerHeroProps } from '../../types';
 
@@ -13,11 +12,13 @@ export function PrayerHero({
 
   return (
     <section
-      className="relative isolate overflow-hidden rounded-[24px]
-                 px-5 py-7 text-center text-ivory"
+      className="relative isolate shrink-0 overflow-hidden
+                 rounded-[24px] px-5 py-4
+                 text-center text-ivory"
       style={{ background: scene.gradient }}
     >
       {/* Decorative architecture */}
+
       <svg
         viewBox="0 0 340 260"
         preserveAspectRatio="none"
@@ -49,9 +50,9 @@ export function PrayerHero({
       </svg>
 
       <Icon
-        size={30}
+        size={28}
         strokeWidth={1.3}
-        className="mx-auto mb-4 text-[#F2D5AD]"
+        className="mx-auto mb-2 text-[#F2D5AD]"
         aria-hidden="true"
       />
 
@@ -62,19 +63,20 @@ export function PrayerHero({
       <h2
         lang="ar"
         dir="rtl"
-        className="mt-3 font-quran text-3xl"
+        className="mt-2 font-quran text-3xl"
       >
         صلاة {details.arabic}
       </h2>
 
       <p
         dir="ltr"
-        className="mt-3 text-4xl font-light tabular-nums tracking-tight"
+        className="mt-2 text-4xl font-light
+                   tabular-nums tracking-tight"
       >
         {countdown}
       </p>
 
-      <p className="mt-2 text-xs">
+      <p className="mt-1 text-xs">
         {details.label} · {time}
       </p>
     </section>

@@ -3,7 +3,6 @@
 
 export type NavigationTab =
   | 'salat'
-  | 'quran'
   | 'adhkar';
 
 export interface BottomNavigationProps {

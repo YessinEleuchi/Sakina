@@ -1,11 +1,9 @@
-
 import {
   PRAYER_DETAILS,
   REMINDER_MODES,
 } from '../../../constants';
 
 import { formatTime } from '../utils/formatTime';
-
 import type { PrayerListProps } from '../../../types';
 
 export function PrayerList({
@@ -16,7 +14,7 @@ export function PrayerList({
   onToggleReminder,
 }: PrayerListProps) {
   return (
-    <ul className="space-y-1">
+    <ul className="space-y-0.5">
       {prayers.map((prayer) => {
         const details =
           PRAYER_DETAILS[prayer.name];
@@ -35,8 +33,7 @@ export function PrayerList({
 
         const currentMode =
           REMINDER_MODES.find(
-            (mode) =>
-              mode.value === reminderMode,
+            (mode) => mode.value === reminderMode,
           ) ?? REMINDER_MODES[0];
 
         const ReminderIcon = currentMode.icon;
@@ -54,26 +51,23 @@ export function PrayerList({
           <li
             key={prayer.name}
             className={`
-              flex items-center gap-3
-              rounded-xl px-3 py-2.5
+              flex min-h-10 items-center gap-2.5
+              rounded-xl px-2.5 py-1
               ${isNext ? 'bg-sage/15' : ''}
             `}
           >
-
             {/* Prayer icon */}
 
             <Icon
-              size={21}
+              size={19}
               strokeWidth={1.5}
-              className="
-                shrink-0 text-[var(--muted)]
-              "
+              className="shrink-0 text-[var(--muted)]"
               aria-hidden="true"
             />
 
             {/* Prayer details */}
 
-            <div className="min-w-0 flex-1">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <p className="text-sm font-semibold">
                 {details.label}
               </p>
@@ -81,10 +75,7 @@ export function PrayerList({
               <p
                 lang="ar"
                 dir="rtl"
-                className="
-                  text-left text-xs
-                  text-[var(--muted)]
-                "
+                className="text-xs text-[var(--muted)]"
               >
                 {details.arabic}
               </p>
@@ -95,9 +86,7 @@ export function PrayerList({
             <time
               dir="ltr"
               dateTime={prayer.time.toISOString()}
-              className="
-                text-sm font-medium tabular-nums
-              "
+              className="shrink-0 text-sm font-medium tabular-nums"
             >
               {formatTime(prayer.time, timezone)}
             </time>
@@ -119,9 +108,9 @@ export function PrayerList({
                 onToggleReminder(prayer.name)
               }
               className={`
-                relative rounded-lg p-2
-                transition-colors
-                hover:bg-sage/15
+                relative flex size-8 shrink-0
+                items-center justify-center rounded-lg
+                transition-colors hover:bg-sage/15
                 focus-visible:outline-2
                 focus-visible:outline-sage
                 ${
@@ -147,7 +136,6 @@ export function PrayerList({
                 />
               )}
             </button>
-
           </li>
         );
       })}

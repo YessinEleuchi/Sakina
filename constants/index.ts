@@ -34,11 +34,6 @@ export const TABS = [
     icon: Clock3,
   },
   {
-    id: 'quran',
-    label: 'Quran',
-    icon: BookOpen,
-  },
-  {
     id: 'adhkar',
     label: 'Adhkar',
     icon: Heart,

@@ -10,9 +10,6 @@ import { BottomNavigation } from
 import { SalatView } from
   '../../features/salat/SalatView';
 
-import { QuranView } from
-  '../../features/quran/QuranView';
-
 import { AdhkarView } from
   '../../features/adhkar/AdhkarView';
 
@@ -136,8 +133,16 @@ export default function App() {
 
   // ==================== Render ====================
 
+  const isSalatPage =
+  !showSettings && activeTab === 'salat';
+
   return (
-    <div className="flex w-full flex-col gap-3 p-3">
+    <div
+      className={`
+        flex w-full flex-col
+        ${isSalatPage ? 'gap-2 p-3' : 'gap-3 p-3'}
+      `}
+    >
 
       <Header
         isDark={isDark}
@@ -147,7 +152,12 @@ export default function App() {
         }
       />
 
-      <main className="flex flex-1 flex-col gap-4">
+      <main
+          className={`
+            flex min-h-0 flex-1 flex-col
+            ${isSalatPage ? 'gap-2' : 'gap-4'}
+          `}
+        >
 
         {showSettings ? (
           <SettingsView
@@ -176,11 +186,6 @@ export default function App() {
                 onToggleReminder={toggleReminder}
               />
             )}
-
-            {activeTab === 'quran' && (
-              <QuranView />
-            )}
-
             {activeTab === 'adhkar' && (
               <AdhkarView />
             )}
