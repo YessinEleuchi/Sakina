@@ -44,7 +44,39 @@ async function hasOffscreenDocument():
     return false;
   }
 
-  return browser.offscreen.hasDocument();
+  // Prefer runtime.getContexts when available.
+  // It is supported by Chromium versions where the Offscreen API
+  // exists but offscreen.hasDocument() may still be missing.
+  const runtime = browser.runtime as typeof browser.runtime & {
+    getContexts?: (filter: {
+      contextTypes: string[];
+      documentUrls: string[];
+    }) => Promise<unknown[]>;
+  };
+
+  if (typeof runtime.getContexts === 'function') {
+    const contexts = await runtime.getContexts({
+      contextTypes: ['OFFSCREEN_DOCUMENT'],
+      documentUrls: [
+        browser.runtime.getURL(AUDIO_CONFIG.OFFSCREEN_URL),
+      ],
+    });
+
+    return contexts.length > 0;
+  }
+
+  // Newer Chromium exposes offscreen.hasDocument().
+  const offscreen = browser.offscreen as typeof browser.offscreen & {
+    hasDocument?: () => Promise<boolean>;
+  };
+
+  if (typeof offscreen.hasDocument === 'function') {
+    return offscreen.hasDocument();
+  }
+
+  // If we cannot reliably inspect the current state, assume there is
+  // no document and let createDocument() be the authoritative check.
+  return false;
 }
 
 async function ensureOffscreenDocument():
