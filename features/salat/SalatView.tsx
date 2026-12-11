@@ -1,4 +1,3 @@
-
 import { useMemo } from 'react';
 
 import { PrayerHero } from
@@ -75,7 +74,8 @@ export function SalatView({
   // ==================== Render ====================
 
   return (
-    <>
+    <section className="flex min-w-0 flex-col gap-2">
+
       <SalatGreeting
         timezone={location?.timezone}
       />
@@ -116,7 +116,7 @@ export function SalatView({
               role="alert"
               className="
                 rounded-xl bg-red-500/10
-                p-3 text-center text-xs
+                p-2 text-center text-xs
                 text-red-600 dark:text-red-400
               "
             >
@@ -131,18 +131,8 @@ export function SalatView({
                   prayer={nextPrayer.name}
                   time={nextPrayerTime}
                   countdown={countdown}
+                  isTomorrow={isNextPrayerTomorrow}
                 />
-              )}
-
-              {isNextPrayerTomorrow && (
-                <p
-                  className="
-                    text-center text-xs
-                    text-[var(--muted)]
-                  "
-                >
-                  Prochaine prière demain
-                </p>
               )}
 
               {/* Daily prayer schedule */}
@@ -164,6 +154,7 @@ export function SalatView({
       )}
 
       <PrayerVerse />
-    </>
+
+    </section>
   );
 }

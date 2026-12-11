@@ -27,6 +27,7 @@ import type {
 
 // ==================== Navigation ====================
 
+
 export const TABS = [
   {
     id: 'salat',
@@ -38,11 +39,7 @@ export const TABS = [
     label: 'Adhkar',
     icon: Heart,
   },
-] as const satisfies readonly {
-  id: NavigationTab;
-  label: string;
-  icon: LucideIcon;
-}[];
+] as const;
 
 // ==================== Prayer names ====================
 

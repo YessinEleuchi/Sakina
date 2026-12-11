@@ -5,6 +5,7 @@ export function PrayerHero({
   prayer,
   time,
   countdown,
+  isTomorrow = false,
 }: PrayerHeroProps) {
   const details = PRAYER_DETAILS[prayer];
   const scene = PRAYER_SCENES[prayer];
@@ -77,7 +78,7 @@ export function PrayerHero({
       </p>
 
       <p className="mt-1 text-xs">
-        {details.label} · {time}
+        {details.label} · {isTomorrow ? `Demain à ${time}` : time}
       </p>
     </section>
   );

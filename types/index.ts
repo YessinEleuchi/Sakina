@@ -352,6 +352,7 @@ export interface PrayerHeroProps {
   prayer: PrayerName;
   time: string;
   countdown: string;
+  isTomorrow?: boolean;
 }
 
 export interface PrayerListProps {
