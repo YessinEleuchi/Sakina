@@ -1,28 +1,20 @@
 import { useMemo } from 'react';
 
-import { PrayerHero } from
-  '../../components/ui/PrayerHero';
+import { PrayerHero } from './components/PrayerHero';
 
-import { PrayerList } from
-  './components/PrayerList';
+import { PrayerList } from './components/PrayerList';
 
-import { PrayerVerse } from
-  './components/PrayerVerse';
+import { PrayerVerse } from './components/PrayerVerse';
 
-import { SalatGreeting } from
-  './components/SalatGreeting';
+import { SalatGreeting } from './components/SalatGreeting';
 
-import { AdhanPlaybackBar } from
-  './components/AdhanPlaybackBar';
+import { AdhanPlaybackBar } from './components/AdhanPlaybackBar';
 
-import { LocationSetup } from
-  '../location/components/LocationSetup';
+import { LocationSetup } from '../location/components/LocationSetup';
 
-import { LocationIndicator } from
-  '../location/components/LocationIndicator';
+import { LocationIndicator } from '../location/components/LocationIndicator';
 
-import { usePrayerTimes } from
-  '../../hooks/usePrayerTimes';
+import { usePrayerTimes } from '../../hooks/usePrayerTimes';
 
 import {
   resolveCalculationSettings,

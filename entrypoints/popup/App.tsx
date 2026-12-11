@@ -36,17 +36,16 @@ import type {
   LocationProps,
 } from '../../types';
 
-export default function App() {
+import { useAdhkarPreferences } from
+  '../../hooks/useAdhkarPreferences';
 
-  // ==================== Theme ====================
+export default function App() {
 
   const {
     isDark,
     toggleTheme,
     isReady,
   } = useTheme();
-
-  // ==================== Location ====================
 
   const {
     location,
@@ -59,8 +58,6 @@ export default function App() {
     cityError,
   } = useLocation();
 
-  // ==================== Prayer preferences ====================
-
   const prayerPreferencesState =
     usePrayerPreferences();
 
@@ -70,25 +67,21 @@ export default function App() {
     isReady: isPreferencesReady,
   } = prayerPreferencesState;
 
-  // ==================== Calculation settings ====================
-
   const calculationState =
     useCalculationSettings();
 
-  // ==================== Audio settings ====================
+const adhkarState =
+  useAdhkarPreferences();
 
   const audioState =
     useAudioSettings();
 
-  // ==================== Navigation ====================
 
   const [activeTab, setActiveTab] =
     useState<NavigationTab>('salat');
 
   const [showSettings, setShowSettings] =
     useState(false);
-
-  // ==================== Location detection ====================
 
   const handleDetectLocation = async () => {
     const identifyCity = window.confirm(
@@ -111,16 +104,12 @@ export default function App() {
     cityError,
   };
 
-  // ==================== Navigation handler ====================
-
   const handleTabChange = (
     tab: NavigationTab,
   ) => {
     setActiveTab(tab);
     setShowSettings(false);
   };
-
-  // ==================== Initialization ====================
 
   if (
     !isReady ||
@@ -130,8 +119,6 @@ export default function App() {
   ) {
     return null;
   }
-
-  // ==================== Render ====================
 
   const isSalatPage =
   !showSettings && activeTab === 'salat';
@@ -161,18 +148,15 @@ export default function App() {
 
         {showSettings ? (
           <SettingsView
-            isDark={isDark}
-            onToggleTheme={toggleTheme}
-            locationState={locationState}
-            calculationState={calculationState}
-            prayerPreferencesState={
-              prayerPreferencesState
-            }
-            audioState={audioState}
-            onBack={() =>
-              setShowSettings(false)
-            }
-          />
+              isDark={isDark}
+              onToggleTheme={toggleTheme}
+              locationState={locationState}
+              calculationState={calculationState}
+              prayerPreferencesState={prayerPreferencesState}
+              audioState={audioState}
+              adhkarState={adhkarState}
+              onBack={() => setShowSettings(false)}
+            />
         ) : (
           <>
             {activeTab === 'salat' && (

@@ -1,4 +1,3 @@
-
 import { ArrowLeft } from 'lucide-react';
 
 import { ThemeSettings } from
@@ -16,6 +15,9 @@ import AudioSettings from
 import PrayerReminderSettings from
   './components/PrayerReminderSettings';
 
+import { AdhkarReminderSettings } from
+  './components/AdhkarReminderSettings';
+
 import type { SettingsViewProps } from '../../types';
 
 export function SettingsView({
@@ -25,6 +27,7 @@ export function SettingsView({
   calculationState,
   prayerPreferencesState,
   audioState,
+  adhkarState,
   onBack,
 }: SettingsViewProps) {
   return (
@@ -59,15 +62,6 @@ export function SettingsView({
 
       <LocationSettings {...locationState} />
 
-      {/* Prayer calculation */}
-
-      <CalculationSettings
-        calculationState={calculationState}
-        countryCode={
-          locationState.location?.countryCode
-        }
-      />
-
       {/* Prayer reminders */}
 
       <PrayerReminderSettings
@@ -88,8 +82,16 @@ export function SettingsView({
         }
       />
 
+      {/* Adhan audio */}
+
       <AudioSettings
         audioState={audioState}
+      />
+
+      {/* Adhkar reminders */}
+
+      <AdhkarReminderSettings
+        adhkarState={adhkarState}
       />
 
     </section>

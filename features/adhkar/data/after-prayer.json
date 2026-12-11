@@ -1,0 +1,82 @@
+[
+  {
+    "id": "after-prayer-001",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ",
+    "repetitions": 3,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "591",
+      "url": "https://sunnah.com/muslim:591"
+    }
+  },
+  {
+    "id": "after-prayer-002",
+    "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+    "repetitions": 1,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "591",
+      "url": "https://sunnah.com/muslim:591"
+    }
+  },
+  {
+    "id": "after-prayer-003",
+    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+    "repetitions": 1,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "593a",
+      "url": "https://sunnah.com/muslim:593a"
+    }
+  },
+  {
+    "id": "after-prayer-004",
+    "arabic": "سُبْحَانَ اللَّهِ",
+    "repetitions": 33,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "597a",
+      "url": "https://sunnah.com/muslim:597a"
+    }
+  },
+  {
+    "id": "after-prayer-005",
+    "arabic": "الْحَمْدُ لِلَّهِ",
+    "repetitions": 33,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "597a",
+      "url": "https://sunnah.com/muslim:597a"
+    }
+  },
+  {
+    "id": "after-prayer-006",
+    "arabic": "اللَّهُ أَكْبَرُ",
+    "repetitions": 33,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "597a",
+      "url": "https://sunnah.com/muslim:597a"
+    }
+  },
+  {
+    "id": "after-prayer-007",
+    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    "repetitions": 1,
+    "source": {
+      "collection": "صحيح مسلم",
+      "reference": "597a",
+      "url": "https://sunnah.com/muslim:597a"
+    }
+  },
+  {
+    "id": "after-prayer-008",
+    "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+    "repetitions": 1,
+    "source": {
+      "collection": "سنن أبي داود",
+      "reference": "1522",
+      "url": "https://sunnah.com/abudawud:1522"
+    }
+  }
+]

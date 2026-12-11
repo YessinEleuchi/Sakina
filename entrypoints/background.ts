@@ -1,7 +1,11 @@
-
 import { browser } from 'wxt/browser';
 
-import { REMINDER_CONFIG } from '../constants';
+import {
+  REMINDER_CONFIG,
+  ADHKAR_REMINDER_CONFIG,
+} from '../constants';
+
+// ==================== Storage ====================
 
 import { locationStorage } from
   '../lib/storage/location';
@@ -14,6 +18,11 @@ import { prayerPreferencesStorage } from
 
 import { audioSettingsStorage } from
   '../lib/storage/audioSettings';
+
+import { adhkarPreferencesStorage } from
+  '../lib/storage/adhkarPreferences';
+
+// ==================== Salat services ====================
 
 import {
   ensureRefreshAlarm,
@@ -32,6 +41,16 @@ import {
 import { registerAudioMessageListener } from
   '../features/salat/services/audio-message.service';
 
+// ==================== Adhkar services ====================
+
+import {
+  synchronizeAdhkarAlarms,
+  getScheduledAdhkarReminder,
+} from '../features/adhkar/services/adhkar-scheduler.service';
+
+import { showAdhkarNotification } from
+  '../features/adhkar/services/adhkar-notification.service';
+
 export default defineBackground(() => {
 
   // ==================== Audio commands ====================
@@ -46,11 +65,37 @@ export default defineBackground(() => {
     try {
       await ensureRefreshAlarm();
 
-      await synchronizeReminderAlarms();
+      const [
+        salatResult,
+        adhkarResult,
+      ] = await Promise.allSettled([
+        synchronizeReminderAlarms(),
+        synchronizeAdhkarAlarms(),
+      ]);
 
-      console.info(
-        `[Sakina] Alarms synchronized: ${reason}`,
-      );
+      if (salatResult.status === 'rejected') {
+        console.error(
+          '[Sakina] Salat synchronization failed:',
+          salatResult.reason,
+        );
+      }
+
+      if (adhkarResult.status === 'rejected') {
+        console.error(
+          '[Sakina] Adhkar synchronization failed:',
+          adhkarResult.reason,
+        );
+      }
+
+      if (
+        salatResult.status === 'fulfilled' &&
+        adhkarResult.status === 'fulfilled'
+      ) {
+        console.info(
+          `[Sakina] Alarms synchronized: ${reason}`,
+        );
+      }
+
     } catch (error) {
       console.error(
         `[Sakina] Synchronization failed: ${reason}`,
@@ -75,12 +120,133 @@ export default defineBackground(() => {
     void synchronize('browser startup');
   });
 
-  // ==================== Alarm handling ====================
+  // ==================== Adhkar alarm handling ====================
+
+  const handleAdhkarAlarm = async (
+    alarmName: string,
+  ): Promise<void> => {
+    const reminder =
+      await getScheduledAdhkarReminder(
+        alarmName,
+      );
+
+    if (!reminder) {
+      console.info(
+        '[Sakina] Adhkar reminder ignored:',
+        alarmName,
+      );
+
+      return;
+    }
+
+    console.info(
+      '[Sakina] Adhkar reminder triggered:',
+      {
+        category: reminder.category,
+        prayer: reminder.prayer,
+        scheduledAt: reminder.scheduledAt,
+        triggeredAt: Date.now(),
+      },
+    );
+
+    try {
+      await showAdhkarNotification(reminder);
+
+      console.info(
+        '[Sakina] Adhkar notification displayed:',
+        reminder.category,
+      );
+
+    } catch (error) {
+      console.error(
+        '[Sakina] Adhkar notification failed:',
+        error,
+      );
+    }
+
+    await synchronizeAdhkarAlarms();
+  };
+
+  // ==================== Salat alarm handling ====================
+
+  const handlePrayerAlarm = async (
+    alarmName: string,
+  ): Promise<void> => {
+    const reminder =
+      await getScheduledReminder(alarmName);
+
+    if (!reminder) {
+      console.info(
+        '[Sakina] Prayer reminder ignored:',
+        alarmName,
+      );
+
+      return;
+    }
+
+    console.info(
+      '[Sakina] Prayer reminder triggered:',
+      {
+        prayer: reminder.prayer,
+        kind: reminder.kind,
+        action: reminder.action,
+        scheduledAt: reminder.scheduledAt,
+        triggeredAt: Date.now(),
+      },
+    );
+
+    // ==================== Notification ====================
+
+    try {
+      await showPrayerNotification(reminder);
+
+      console.info(
+        '[Sakina] Notification displayed:',
+        reminder.prayer,
+      );
+
+    } catch (error) {
+      console.error(
+        '[Sakina] Notification failed:',
+        error,
+      );
+    }
+
+    // ==================== Adhan playback ====================
+
+    if (
+      reminder.kind === 'prayer-time' &&
+      reminder.action === 'adhan'
+    ) {
+      try {
+        await playAdhan(reminder.prayer);
+
+        console.info(
+          '[Sakina] Adhan started:',
+          reminder.prayer,
+        );
+
+      } catch (error) {
+        console.error(
+          '[Sakina] Adhan playback failed:',
+          error,
+        );
+      }
+    }
+
+    // ==================== Refresh schedule ====================
+
+    await synchronize('prayer reminder triggered');
+  };
+
+  // ==================== Alarm dispatcher ====================
 
   const handleAlarm = async (
     alarmName: string,
   ): Promise<void> => {
     try {
+      // Periodic refresh
+
       if (
         alarmName ===
         REMINDER_CONFIG.REFRESH_ALARM_NAME
@@ -90,89 +256,42 @@ export default defineBackground(() => {
         return;
       }
 
+      // Adhkar alarm
+
       if (
-        !alarmName.startsWith(
+        alarmName.startsWith(
+          ADHKAR_REMINDER_CONFIG.ALARM_PREFIX,
+        )
+      ) {
+        await handleAdhkarAlarm(alarmName);
+
+        return;
+      }
+
+      // Salat alarm
+
+      if (
+        alarmName.startsWith(
           REMINDER_CONFIG.ALARM_PREFIX,
         )
       ) {
-        return;
+        await handlePrayerAlarm(alarmName);
       }
-
-      const reminder =
-        await getScheduledReminder(alarmName);
-
-      if (!reminder) {
-        console.info(
-          '[Sakina] Reminder ignored:',
-          alarmName,
-        );
-
-        return;
-      }
-
-      console.info(
-        '[Sakina] Prayer reminder triggered:',
-        {
-          prayer: reminder.prayer,
-          kind: reminder.kind,
-          action: reminder.action,
-          scheduledAt: reminder.scheduledAt,
-          triggeredAt: Date.now(),
-        },
-      );
-
-      // ==================== Notification ====================
-
-      try {
-        await showPrayerNotification(reminder);
-
-        console.info(
-          '[Sakina] Notification displayed:',
-          reminder.prayer,
-        );
-      } catch (error) {
-        console.error(
-          '[Sakina] Notification failed:',
-          error,
-        );
-      }
-
-      // ==================== Adhan playback ====================
-
-      if (
-        reminder.kind === 'prayer-time' &&
-        reminder.action === 'adhan'
-      ) {
-        try {
-          await playAdhan(reminder.prayer);
-
-          console.info(
-            '[Sakina] Adhan started:',
-            reminder.prayer,
-          );
-        } catch (error) {
-          console.error(
-            '[Sakina] Adhan playback failed:',
-            error,
-          );
-        }
-      }
-
-      // ==================== Refresh schedule ====================
-
-      await synchronize('reminder triggered');
 
     } catch (error) {
       console.error(
         '[Sakina] Alarm execution failed:',
+        alarmName,
         error,
       );
     }
   };
 
-  browser.alarms.onAlarm.addListener((alarm) => {
-    void handleAlarm(alarm.name);
-  });
+  browser.alarms.onAlarm.addListener(
+    (alarm) => {
+      void handleAlarm(alarm.name);
+    },
+  );
 
   // ==================== Location changes ====================
 
@@ -183,13 +302,25 @@ export default defineBackground(() => {
   // ==================== Calculation changes ====================
 
   calculationSettingsStorage.watch(() => {
-    void synchronize('calculation settings changed');
+    void synchronize(
+      'calculation settings changed',
+    );
   });
 
-  // ==================== Reminder preferences ====================
+  // ==================== Prayer preferences ====================
 
   prayerPreferencesStorage.watch(() => {
-    void synchronize('prayer preferences changed');
+    void synchronize(
+      'prayer preferences changed',
+    );
+  });
+
+  // ==================== Adhkar preferences ====================
+
+  adhkarPreferencesStorage.watch(() => {
+    void synchronize(
+      'adhkar preferences changed',
+    );
   });
 
   // ==================== Audio settings ====================
@@ -218,10 +349,5 @@ export default defineBackground(() => {
 
   console.info('[Sakina] Background initialized');
 
-  void ensureRefreshAlarm().catch((error) => {
-    console.error(
-      '[Sakina] Refresh alarm initialization failed:',
-      error,
-    );
-  });
+  void synchronize('background initialization');
 });

@@ -1,32 +1,3 @@
-
-// ==================== Navigation ====================
-
-export type NavigationTab =
-  | 'salat'
-  | 'adhkar';
-
-export interface BottomNavigationProps {
-  activeTab: NavigationTab;
-  onChange: (tab: NavigationTab) => void;
-}
-
-export interface HeaderProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
-  onOpenSettings: () => void;
-}
-
-// ==================== Theme ====================
-
-export type Theme = 'light' | 'dark';
-
-export interface ThemeSettingsProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
-}
-
-// ==================== Prayer ====================
-
 export type PrayerName =
   | 'fajr'
   | 'dhuhr'
@@ -43,8 +14,6 @@ export interface DailyPrayerSchedule {
   date: string;
   prayers: Prayer[];
 }
-
-// ==================== Prayer preferences ====================
 
 export type ReminderMode =
   | 'adhan'
@@ -78,8 +47,6 @@ export interface PrayerPreferencesState {
     minutes: number,
   ) => Promise<void> | undefined;
 }
-
-// ==================== Reminder scheduler ====================
 
 export type ReminderKind =
   | 'before-prayer'
@@ -398,18 +365,7 @@ export interface PrayerReminderSettingsProps {
     PrayerPreferencesState['setReminderBeforeMinutes'];
 }
 
-export interface SettingsViewProps
-  extends ThemeSettingsProps {
-  locationState: LocationProps;
 
-  calculationState: CalculationSettingsState;
-
-  prayerPreferencesState: PrayerPreferencesState;
-
-  audioState: AudioSettingsState;
-
-  onBack: () => void;
-}
 export interface AdhanPlaybackBarProps {
   playback: AudioPlaybackState;
   isBusy: boolean;

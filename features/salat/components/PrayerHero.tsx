@@ -1,5 +1,5 @@
-import { PRAYER_DETAILS, PRAYER_SCENES } from '../../constants';
-import type { PrayerHeroProps } from '../../types';
+import { PRAYER_DETAILS, PRAYER_SCENES } from '../../../constants';
+import type { PrayerHeroProps } from '../../../types';
 
 export function PrayerHero({
   prayer,

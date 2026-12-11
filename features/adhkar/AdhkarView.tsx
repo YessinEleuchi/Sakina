@@ -1,30 +1,80 @@
+import { useState } from 'react';
 
-import { Heart } from 'lucide-react';
+import { AdhkarHero } from
+  './components/AdhkarHero';
+
+import { AdhkarTabs } from
+  './components/AdhkarTabs';
+
+import { AdhkarList } from
+  './components/AdhkarList';
+
+import { getAdhkar } from
+  './services/adhkar.service';
+
+import { ADHKAR_CATEGORIES } from
+  '../../constants';
+
+import type { AdhkarCategory } from
+  '../../types';
 
 export function AdhkarView() {
+
+  // ==================== Category ====================
+
+  const [activeCategory, setActiveCategory] =
+    useState<AdhkarCategory>('morning');
+
+  // ==================== Data ====================
+
+  const adhkar = getAdhkar(activeCategory);
+
+  const category = ADHKAR_CATEGORIES.find(
+    (item) => item.id === activeCategory,
+  );
+
+  // ==================== Render ====================
+
   return (
-    <section
-      className="flex flex-1 flex-col items-center
-                 justify-center gap-4 py-12 text-center"
-    >
-      <Heart
-        size={42}
-        strokeWidth={1.2}
-        className="text-sage"
-        aria-hidden="true"
+    <section className="flex min-w-0 flex-col gap-3">
+
+      <AdhkarHero />
+
+      <AdhkarTabs
+        activeCategory={activeCategory}
+        onChange={setActiveCategory}
       />
 
-      <h2
-        lang="ar"
-        dir="rtl"
-        className="font-quran text-3xl"
-      >
-        الأذكار
-      </h2>
+      {/* Category heading */}
 
-      <p className="text-sm text-[var(--muted)]">
-        Se souvenir d'Allah.
-      </p>
+      <div className="shrink-0 text-center">
+        <h2
+          lang="ar"
+          dir="rtl"
+          className="font-quran text-2xl"
+        >
+          {category?.arabic}
+        </h2>
+
+        <p className="text-xs text-[var(--muted)]">
+          {adhkar.length} invocations
+        </p>
+      </div>
+
+      {/* Adhkar content */}
+
+      <div
+        key={activeCategory}
+        className="
+          max-h-[280px]
+          overflow-y-auto
+          overscroll-contain
+          pr-1
+        "
+      >
+        <AdhkarList adhkar={adhkar} />
+      </div>
+
     </section>
   );
 }

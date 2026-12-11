@@ -1,4 +1,4 @@
-// ==================== Adhkar category ====================
+import type { PrayerName } from './salat.types';
 
 export type AdhkarCategory =
   | 'morning'
@@ -39,4 +39,54 @@ export interface DhikrCardProps {
 
 export interface AdhkarListProps {
   adhkar: readonly Dhikr[];
+}
+
+// ==================== Adhkar reminders ====================
+
+export interface AdhkarReminderPreference {
+  enabled: boolean;
+  delayMinutes: number;
+}
+
+export type AdhkarPreferences = Record<
+  AdhkarCategory,
+  AdhkarReminderPreference
+>;
+
+export interface AdhkarPreferencesState {
+  preferences: AdhkarPreferences;
+
+  isReady: boolean;
+  isSaving: boolean;
+  error: string | null;
+
+  setEnabled: (
+    category: AdhkarCategory,
+    enabled: boolean,
+  ) => Promise<void>;
+
+  setDelay: (
+    category: AdhkarCategory,
+    minutes: number,
+  ) => Promise<void>;
+}
+
+export interface AdhkarReminderSettingsProps {
+  adhkarState: AdhkarPreferencesState;
+}
+
+// ==================== Scheduled Adhkar reminder ====================
+
+export interface ScheduledAdhkarReminder {
+  id: string;
+
+  category: AdhkarCategory;
+
+  prayer: PrayerName;
+
+  prayerTime: number;
+
+  scheduledAt: number;
+
+  delayMinutes: number;
 }

@@ -170,11 +170,6 @@ export function LocationSettings({
       {/* Privacy information */}
 
       <div className="space-y-2">
-        <p className="text-[11px] leading-relaxed text-[var(--muted)]">
-          Votre localisation est enregistrée sur votre appareil.
-          Les horaires de prière sont calculés localement.
-        </p>
-
         <div
           className="flex items-center gap-2
                      text-[11px] text-[var(--muted)]"

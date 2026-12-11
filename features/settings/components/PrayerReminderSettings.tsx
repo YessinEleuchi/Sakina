@@ -246,25 +246,6 @@ export default function PrayerReminderSettings({
         </p>
       )}
 
-      {/* Privacy information */}
-
-      <div
-        className="
-          flex items-center justify-center gap-2
-          border-t border-current/10 pt-3
-          text-[11px] opacity-60
-        "
-      >
-        <ShieldCheck
-          size={14}
-          className="shrink-0"
-        />
-
-        <span>
-          Vos préférences restent sur votre appareil.
-        </span>
-      </div>
-
     </section>
   );
 }
